@@ -95,11 +95,11 @@ class MainActivity : Activity() {
             background = shape(surface, 22)
             setPadding(dp(5), dp(5), dp(5), dp(5))
         }
-        listOf("⌂ Domů", "▤ Dokumenty", "✦ OCR", "⚙ Nastavení").forEachIndexed { index, title ->
+        listOf("⌂ Domů", "▤ Dokumenty", "✦ OCR", "⚙ Nastavení", "✦ AI Chat").forEachIndexed { index, title ->
             nav.addView(label(title, 11f, if (index == selectedTab) purple else muted, index == selectedTab).apply {
                 gravity = android.view.Gravity.CENTER
                 setPadding(0, dp(11), 0, dp(11))
-                setOnClickListener { selectedTab = index; render() }
+                setOnClickListener { if (index == 4) startActivity(Intent(this@MainActivity, ChatActivity::class.java)) else { selectedTab = index; render() } }
             }, LinearLayout.LayoutParams(0, -2, 1f))
         }
         root.addView(nav)
